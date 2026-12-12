@@ -106,6 +106,7 @@ export default function HomeV4() {
           </a>
           <div className="navLinks">
             <a href="/soluciones">Soluciones</a>
+            <a href="#planes">Planes</a>
             <a href="#elige">Encuentra tu ruta</a>
             <a href="/casos-de-exito">Casos</a>
             <a href="/nosotros">Nosotros</a>
@@ -194,6 +195,17 @@ export default function HomeV4() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="section shell" id="planes">
+        <div className="sectionHeader"><div><p className="eyebrow dark">Lanzamiento · 1 de enero de 2027</p><h2>Tres planes. Un ecosistema inteligente.</h2></div><p>Oferta de lanzamiento sujeta a confirmación de disponibilidad y contratación.</p></div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:"20px"}}>
+          {[{name:"Essential",price:"990",agents:1,conversations:100,replies:1000,queries:300,tasks:50,campaigns:1,users:2},{name:"Growth",price:"2,490",agents:5,conversations:500,replies:5000,queries:1000,tasks:250,campaigns:5,users:5},{name:"Evolution",price:"4,990",agents:10,conversations:2000,replies:20000,queries:3000,tasks:1000,campaigns:15,users:15}].map(p=><article key={p.name} style={{padding:"24px",border:p.name==="Growth"?"2px solid #0B2A5B":"1px solid #cbd5e1",borderRadius:16}}>
+            <h3>{p.name}</h3><p><strong>${p.price} MXN / mes</strong></p><ul><li>ANDY + {p.agents} especialistas</li><li>{p.conversations} conversaciones y {p.replies} respuestas IA al mes</li><li>{p.queries} consultas internas y {p.tasks} tareas al mes</li><li>{p.campaigns} campañas y {p.users} usuarios</li><li>CRM y KPIs {p.name==="Essential"?"básicos":"personalizados"}</li>{p.name!=="Essential"&&<li>Web estándar y configuración inicial de Facebook e Instagram con contrato anual</li>}</ul><a className="button buttonPrimary" href="#agente-ventas" data-compas-agent="sales" data-compas-product="diagnostico">Consultar {p.name}</a>
+          </article>)}
+        </div>
+        <p>Growth y Evolution: implementación inicial incluida con contrato de 12 meses; sin permanencia, precio de referencia con 50% de descuento: $9,000 MXN. Dominio, publicidad y servicios externos aparte. Desarrollos especiales por cotización. No se realizan cargos desde esta sección.</p>
+        <p>¿Quieres aprender primero? <a href={ACADEMY_URL}>Compás Evo 360</a>: 90 días de formación y repaso permanente del contenido adquirido. Alumnos elegibles: Growth opcional por $1,245 MXN/mes durante seis meses, después $2,490, con contrato anual.</p>
       </section>
 
       <Diagnostic />
