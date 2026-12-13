@@ -36,6 +36,8 @@ async function collect(directory) {
   }
 }
 
+// Reuse the existing root adapter for both static hosting paths.
+await copyFile("agent-compas.js", join(output, "agent-compas.js"));
 await collect(output);
 await mkdir("dist/server", { recursive: true });
 await mkdir("dist/.openai", { recursive: true });

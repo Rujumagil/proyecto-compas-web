@@ -20,4 +20,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm test
       - run: npm run build
+      - run: npm run test:export
+      - name: Verify opt-in candidate export
+        run: npm run build && npm run test:export
+        env:
+          NEXT_PUBLIC_COMPAS_LAUNCH_2027_OFFER: "1"

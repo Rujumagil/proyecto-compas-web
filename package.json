@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/prepare-sites.mjs",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --test scripts/launch-2027-offer.test.mjs",
+    "test:export": "node --test scripts/launch-2027-export.test.mjs",
+    "lint": "eslint app scripts next.config.mjs eslint.config.mjs --max-warnings=0"
   },
   "dependencies": {
     "next": "^16.2.10",
@@ -14,6 +17,7 @@
   },
   "devDependencies": {
     "docx": "^9.7.1",
+    "eslint": "10.17.0",
     "pptxgenjs": "^4.0.1"
   }
 }

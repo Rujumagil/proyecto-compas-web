@@ -1,6 +1,8 @@
+import { launchOfferVisible } from "../lib/launch-2027-offer.mjs";
+
 const faqs = [
   ["¿Qué es Compás Evolution?", "Es el ecosistema que conecta operación, aprendizaje, creación e inteligencia artificial para que una persona o negocio avance con una ruta coherente."],
-  ["¿Puedo contratar solamente una solución?", "Sí. Puedes comenzar con Compás One, Compás Academy, Compás Creators o Compás IA según tu necesidad y después conectar más capacidades."],
+  launchOfferVisible ? ["¿Cómo contrato Compás Evolution?", "Consulta los tres niveles empresariales en la sección de planes. Compás One e IA son capacidades del ecosistema; Evo 360 es formación con paquetes propios y los desarrollos especiales se cotizan por separado."] : ["¿Puedo contratar solamente una solución?", "Sí. Te orientamos para empezar por la solución que necesita tu negocio."],
   ["¿Necesito saber de tecnología?", "No. El enfoque es acompañarte desde la necesidad y configurar la solución para que puedas usarla con claridad."],
   ["¿Pueden crear mi página, curso o academia?", "Sí. Compás Creators acompaña la estructura, diseño y desarrollo de proyectos editoriales y digitales."],
   ["¿Los agentes reemplazan a una persona?", "No necesariamente. Los agentes atienden, clasifican y dan seguimiento; cuando se requiere verificación, autorización o criterio humano, el caso puede escalarse."],
@@ -59,7 +61,7 @@ export default function HomeGrowth() {
           </div>
           <div className="caseGrid">
             <article className="caseCard"><span>ETERNI</span><h3>Marca + academia</h3><p>Experiencia digital para contenidos, cursos, recursos y acompañamiento dentro de una misma identidad.</p><a href="#agente-ventas" data-compas-agent="sales" data-compas-product="creators">Quiero una solución similar →</a></article>
-            <article className="caseCard"><span>ASTRA RETIRO</span><h3>Orientación + captación</h3><p>Página enfocada en explicar servicios, orientar al visitante y conectar el prospecto con el seguimiento operativo.</p><a href="#agente-ventas" data-compas-agent="sales" data-compas-product="compas-one">Quiero una solución similar →</a></article>
+            <article className="caseCard"><span>ASTRA RETIRO</span><h3>Orientación + captación</h3><p>Página enfocada en explicar servicios, orientar al visitante y conectar el prospecto con el seguimiento operativo.</p>{launchOfferVisible ? <a href="/#planes">Ver los planes empresariales →</a> : <a href="#agente-ventas" data-compas-agent="sales">Hablar con ventas →</a>}</article>
             <article className="caseCard"><span>AG BUSINESS</span><h3>Academia + soporte</h3><p>Experiencia académica estructurada para cursos, evaluaciones, recursos y soporte técnico de los alumnos.</p><a href="#agente-ventas" data-compas-agent="sales" data-compas-product="compas-academy">Quiero una solución similar →</a></article>
           </div>
         </div>

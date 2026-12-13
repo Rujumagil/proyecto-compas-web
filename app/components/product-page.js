@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { launchOfferVisible } from "../lib/launch-2027-offer.mjs";
 
 export default function ProductPage({ product }) {
+  const businessCapability = launchOfferVisible && ["compas-one", "compas-ia"].includes(product.slug);
   const pageUrl = `https://www.proyectocompas.com/${product.slug}`;
   const provider = {
     "@type": "Organization",
@@ -90,7 +92,11 @@ export default function ProductPage({ product }) {
             <h1>{product.seoH1 || product.title}</h1>
             <p>{product.description}</p>
             <div className="productActions">
-              <a className="primary" href="#agente-ventas" data-compas-agent="sales" data-compas-product={product.slug}>{product.primaryCtaLabel || "Hablar con ventas"}</a>
+              {businessCapability ? (
+                <a className="primary" href="/#planes">Ver los planes empresariales</a>
+              ) : (
+                <a className="primary" href="#agente-ventas" data-compas-agent="sales" data-compas-product={product.slug}>{product.slug === "compas-creators" ? "Consultar desarrollo especial" : "Consultar proyecto educativo"}</a>
+              )}
               {product.directUrl ? <a className="secondary" href={product.directUrl} target="_blank" rel="noreferrer">{product.directLabel}</a> : null}
             </div>
           </div>
@@ -157,10 +163,10 @@ export default function ProductPage({ product }) {
 
           <div className="productCta">
             <div>
-              <h2>Empieza por una conversación con contexto.</h2>
-              <p>El agente sabrá qué solución estás revisando y podrá orientarte desde ese punto.</p>
+              <h2>{businessCapability ? "Esta capacidad forma parte de Compás Evolution." : "Empieza por una conversación con contexto."}</h2>
+              <p>{businessCapability ? "Compara las prestaciones incluidas en los tres planes empresariales." : "Consulta el alcance antes de solicitar una propuesta."}</p>
             </div>
-            <a href="#agente-ventas" data-compas-agent="sales" data-compas-product={product.slug}>Quiero avanzar con {product.shortName}</a>
+            {businessCapability ? <a href="/#planes">Comparar planes</a> : <a href="#agente-ventas" data-compas-agent="sales" data-compas-product={product.slug}>Consultar alcance</a>}
           </div>
         </div>
       </section>

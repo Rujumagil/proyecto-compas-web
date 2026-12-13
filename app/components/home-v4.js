@@ -4,9 +4,11 @@ import { useEffect } from "react";
 import Image from "next/image";
 import HomeGrowth from "./home-growth";
 import Diagnostic from "./diagnostic";
+import LaunchPlans from "./launch-plans";
+import { academyEntryUrl, launchOfferVisible } from "../lib/launch-2027-offer.mjs";
 
 const APP_URL = "https://app.proyectocompas.com";
-const ACADEMY_URL = "https://aula.proyectocompas.com/";
+
 
 const solutions = [
   {
@@ -106,7 +108,7 @@ export default function HomeV4() {
           </a>
           <div className="navLinks">
             <a href="/soluciones">Soluciones</a>
-            <a href="#planes">Planes</a>
+            {launchOfferVisible ? <a href="#planes">Planes</a> : null}
             <a href="#elige">Encuentra tu ruta</a>
             <a href="/casos-de-exito">Casos</a>
             <a href="/nosotros">Nosotros</a>
@@ -126,7 +128,7 @@ export default function HomeV4() {
             <h1>CRM, inteligencia artificial, academias y desarrollo digital para <em>hacer avanzar tu negocio.</em></h1>
             <p className="heroLead">Conectamos CRM y seguimiento comercial, academias digitales, desarrollo de páginas y productos digitales, y agentes de IA para ventas y atención en una ruta clara según la etapa de cada negocio.</p>
             <div className="heroActions">
-              <a className="button buttonPrimary" href="/soluciones">Explorar soluciones →</a>
+              <a className="button buttonPrimary" href={launchOfferVisible ? "#planes" : "/soluciones"}>{launchOfferVisible ? "Ver planes empresariales →" : "Explorar soluciones →"}</a>
               <a className="button buttonGhost" href="#elige">Encontrar mi ruta →</a>
             </div>
             <div className="heroProof">
@@ -174,7 +176,7 @@ export default function HomeV4() {
             <h2>CRM, academias digitales, desarrollo web e IA en un mismo ecosistema.</h2>
           </div>
           <div className="sectionAside">
-            <p>Cada división resuelve una intención diferente y puede funcionar por sí sola o conectarse con las demás cuando el proyecto crece.</p>
+            <p>Explora las capacidades del ecosistema. Los planes empresariales, la formación y los desarrollos especiales tienen alcances diferenciados.</p>
             <span className="reelHint">Desliza para explorar →</span>
           </div>
         </div>
@@ -197,16 +199,7 @@ export default function HomeV4() {
         </div>
       </section>
 
-      <section className="section shell" id="planes">
-        <div className="sectionHeader"><div><p className="eyebrow dark">Lanzamiento · 1 de enero de 2027</p><h2>Tres planes. Un ecosistema inteligente.</h2></div><p>Oferta de lanzamiento sujeta a confirmación de disponibilidad y contratación.</p></div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:"20px"}}>
-          {[{name:"Essential",price:"990",agents:1,conversations:100,replies:1000,queries:300,tasks:50,campaigns:1,users:2},{name:"Growth",price:"2,490",agents:5,conversations:500,replies:5000,queries:1000,tasks:250,campaigns:5,users:5},{name:"Evolution",price:"4,990",agents:10,conversations:2000,replies:20000,queries:3000,tasks:1000,campaigns:15,users:15}].map(p=><article key={p.name} style={{padding:"24px",border:p.name==="Growth"?"2px solid #0B2A5B":"1px solid #cbd5e1",borderRadius:16}}>
-            <h3>{p.name}</h3><p><strong>${p.price} MXN / mes</strong></p><ul><li>ANDY + {p.agents} especialistas</li><li>{p.conversations} conversaciones y {p.replies} respuestas IA al mes</li><li>{p.queries} consultas internas y {p.tasks} tareas al mes</li><li>{p.campaigns} campañas y {p.users} usuarios</li><li>CRM y KPIs {p.name==="Essential"?"básicos":"personalizados"}</li>{p.name!=="Essential"&&<li>Web estándar y configuración inicial de Facebook e Instagram con contrato anual</li>}</ul><a className="button buttonPrimary" href="#agente-ventas" data-compas-agent="sales" data-compas-product="diagnostico">Consultar {p.name}</a>
-          </article>)}
-        </div>
-        <p>Growth y Evolution: implementación inicial incluida con contrato de 12 meses; sin permanencia, precio de referencia con 50% de descuento: $9,000 MXN. Dominio, publicidad y servicios externos aparte. Desarrollos especiales por cotización. No se realizan cargos desde esta sección.</p>
-        <p>¿Quieres aprender primero? <a href={ACADEMY_URL}>Compás Evo 360</a>: 90 días de formación y repaso permanente del contenido adquirido. Alumnos elegibles: Growth opcional por $1,245 MXN/mes durante seis meses, después $2,490, con contrato anual.</p>
-      </section>
+      {launchOfferVisible ? <LaunchPlans academyUrl={academyEntryUrl} /> : null}
 
       <Diagnostic />
       <HomeGrowth />
@@ -277,7 +270,7 @@ export default function HomeV4() {
           <div className="footerMap">
             <section><strong>Ecosistema</strong><a href="/compas-one">Compás One</a><a href="/compas-academy">Compás Academy</a><a href="/compas-creators">Compás Creators</a><a href="/compas-ia">Compás IA</a></section>
             <section><strong>Atención</strong><a href="#agente-ventas" data-compas-agent="sales">Ventas</a><a href="#agente-soporte" data-compas-agent="support">Soporte</a><a href="#agente-seguimiento" data-compas-agent="followup">Seguimiento</a></section>
-            <section><strong>Proyecto</strong><a href="/soluciones">Soluciones</a><a href="/casos-de-exito">Casos de éxito</a><a href="/nosotros">Nosotros</a><a href={ACADEMY_URL} target="_blank" rel="noreferrer">Aula Compás</a></section>
+            <section><strong>Proyecto</strong><a href="/soluciones">Soluciones</a><a href="/casos-de-exito">Casos de éxito</a><a href="/nosotros">Nosotros</a><a href={academyEntryUrl} target="_blank" rel="noreferrer">Aula Compás</a></section>
             <section><strong>Legal</strong><a href="/informacion-legal">Información legal</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/cookies">Cookies</a><a href="/ia-y-datos">IA y datos</a><a href="/derechos-de-autor">Derechos de autor</a></section>
           </div>
           <small>
