@@ -45,7 +45,7 @@ if (annualTotalMxn !== benefit.annualTotalMxn || benefit.regularMonthlyMxn !== g
   throw new Error('El beneficio estudiantil no concuerda con el catálogo.');
 }
 export const studentBenefit = Object.freeze({ ...benefit, regularMonths });
-export const education = Object.freeze({ durationDays: candidate.education.durationDays });
+export const education = Object.freeze({ durationDays: candidate.education.durationDays, plans: Object.freeze(candidate.education.plans.map(plan => Object.freeze({...plan}))) });
 export const mxn = (amount) => `$${new Intl.NumberFormat('es-MX').format(amount)} MXN`;
 export const count = (amount) => new Intl.NumberFormat('es-MX').format(amount);
 export const academyEntryUrl = 'https://aula.proyectocompas.app/';

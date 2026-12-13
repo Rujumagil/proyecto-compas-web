@@ -119,11 +119,14 @@
       },
       {
         "code": "implementa",
-        "priceMxn": 6490,
+        "priceMxn": 5990,
         "cashMxn": 5990,
         "courses": 5,
         "installmentCount": 3,
-        "installmentsTotalMxn": 6490
+        "installmentsTotalMxn": 5990,
+        "installmentMode": "stripe_mx_native_msi",
+        "installmentsCheckoutEnabled": false,
+        "installmentsRequiresEligibleCard": true
       },
       {
         "code": "dirige",
