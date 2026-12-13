@@ -345,3 +345,18 @@ footer { color: #bdcad1; background: var(--navy-deep); }
   .button, .choiceList button { transition: none; }
   .heroAurora, .ecosystemVisualHero::before, .orbitOuter, .orbitInner, .ecosystemCore::after, .ecosystemNode { animation: none; }
 }
+
+/* Launch offer: one visible comparison, with compact cards on mobile. */
+#planes { scroll-margin-top: 100px; }
+.launchPlanGrid, .launchPlanConditions { display: grid; gap: 1rem; }
+.launchPlanGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0; }
+.launchPlanConditions { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; }
+.launchPlanCard, .launchPlanConditions article { padding: clamp(1rem, 2.4vw, 1.5rem); border: 1px solid #cbd5e1; border-radius: 1rem; }
+.launchPlanCard { display: flex; flex-direction: column; align-items: flex-start; }
+.launchPlanCard[data-plan-id="growth_2027"] { border: 2px solid #0b2a5b; }
+.launchPlanCard ul, .launchPlanConditions ul { padding-inline-start: 1.25rem; }
+.launchPlanCard .button { margin-top: auto; }
+.launchPlanConditions a { text-decoration: underline; }
+@media (max-width: 800px) {
+  .launchPlanGrid, .launchPlanConditions { grid-template-columns: 1fr; }
+}

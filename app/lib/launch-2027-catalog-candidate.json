@@ -1,0 +1,191 @@
+{
+  "version": "2027-01-01",
+  "status": "candidate",
+  "currency": "MXN",
+  "launchDate": "2027-01-01",
+  "plans": [
+    {
+      "code": "essential",
+      "name": "Essential",
+      "monthlyMxn": 990,
+      "specialists": 1,
+      "externalConversations": 100,
+      "externalReplies": 1000,
+      "internalQueries": 300,
+      "delegatedTasks": 50,
+      "campaigns": 1,
+      "users": 2,
+      "billingCode": "essential_2027",
+      "billingType": "recurring",
+      "billingInterval": "month",
+      "billingIntervalCount": 1,
+      "crm": "basic",
+      "kpis": "basic"
+    },
+    {
+      "code": "growth",
+      "name": "Growth",
+      "monthlyMxn": 2490,
+      "specialists": 5,
+      "externalConversations": 500,
+      "externalReplies": 5000,
+      "internalQueries": 1000,
+      "delegatedTasks": 250,
+      "campaigns": 5,
+      "users": 5,
+      "billingCode": "growth_2027",
+      "billingType": "recurring",
+      "billingInterval": "month",
+      "billingIntervalCount": 1,
+      "crm": "customized",
+      "kpis": "customized"
+    },
+    {
+      "code": "evolution",
+      "name": "Evolution",
+      "monthlyMxn": 4990,
+      "specialists": 10,
+      "externalConversations": 2000,
+      "externalReplies": 20000,
+      "internalQueries": 3000,
+      "delegatedTasks": 1000,
+      "campaigns": 15,
+      "users": 15,
+      "billingCode": "evolution_2027",
+      "billingType": "recurring",
+      "billingInterval": "month",
+      "billingIntervalCount": 1,
+      "crm": "advanced",
+      "kpis": "advanced"
+    }
+  ],
+  "andyIncluded": true,
+  "conversation": {
+    "maxReplies": 10,
+    "windowHours": 24
+  },
+  "implementation": {
+    "eligiblePlans": [
+      "growth",
+      "evolution"
+    ],
+    "annualCommitmentMonths": 12,
+    "annualSetupMxn": 0,
+    "monthlySetupMxn": 9000,
+    "referenceMxn": 18000,
+    "scope": [
+      "standard website",
+      "Facebook business page setup",
+      "Instagram business profile setup",
+      "initial CRM customization",
+      "business dashboard",
+      "initial KPI configuration"
+    ],
+    "excluded": [
+      "domain",
+      "advertising budget",
+      "external services",
+      "custom development"
+    ],
+    "discountPercent": 50,
+    "setupCheckoutEnabled": false
+  },
+  "studentBenefit": {
+    "plan": "growth",
+    "discountPercent": 50,
+    "months": 6,
+    "monthlyMxn": 1245,
+    "commitmentMonths": 12,
+    "annualTotalMxn": 22410,
+    "paidStudentRequired": true,
+    "optional": true,
+    "planBillingCode": "growth_2027",
+    "regularMonthlyMxn": 2490,
+    "annualSavingsMxn": 7470,
+    "requiresServerEligibility": true,
+    "stackable": false,
+    "appliesTo": "base_plan_only",
+    "checkoutEnabled": false
+  },
+  "education": {
+    "durationDays": 90,
+    "reviewAccess": "permanent purchased content",
+    "trialDays": 7,
+    "plans": [
+      {
+        "code": "organiza",
+        "priceMxn": 2990,
+        "courses": 1
+      },
+      {
+        "code": "implementa",
+        "priceMxn": 5990,
+        "cashMxn": 5990,
+        "courses": 5,
+        "installmentCount": 3,
+        "installmentsTotalMxn": 5990,
+        "installmentMode": "stripe_mx_native_msi",
+        "installmentsCheckoutEnabled": false,
+        "installmentsRequiresEligibleCard": true
+      },
+      {
+        "code": "dirige",
+        "priceMxn": 12490,
+        "courses": 11
+      }
+    ],
+    "labsDuringTrainingOnly": true,
+    "trialStatus": "unverified"
+  },
+  "recargas": [
+    {
+      "type": "externalConversations",
+      "units": 50,
+      "mxn": 100
+    },
+    {
+      "type": "externalConversations",
+      "units": 100,
+      "mxn": 175
+    },
+    {
+      "type": "externalConversations",
+      "units": 500,
+      "mxn": 650
+    },
+    {
+      "type": "internalQueries",
+      "units": 500,
+      "mxn": 99
+    },
+    {
+      "type": "internalQueries",
+      "units": 1000,
+      "mxn": 179
+    },
+    {
+      "type": "delegatedTasks",
+      "units": 100,
+      "mxn": 99
+    },
+    {
+      "type": "delegatedTasks",
+      "units": 500,
+      "mxn": 349
+    }
+  ],
+  "additionalSpecialistMonthlyMxn": 300,
+  "commercialActivation": "disabled",
+  "taxBehavior": "inclusive",
+  "usagePolicy": {
+    "alertThresholdPercent": [
+      75,
+      90,
+      100
+    ],
+    "automaticOverageCharges": false,
+    "internalAgentTrafficBillableAsHumanQuery": false
+  },
+  "topupsPurchasable": false,
+  "additionalSpecialistCheckoutEnabled": false
+}

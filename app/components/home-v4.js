@@ -4,9 +4,11 @@ import { useEffect } from "react";
 import Image from "next/image";
 import HomeGrowth from "./home-growth";
 import Diagnostic from "./diagnostic";
+import LaunchPlans from "./launch-plans";
+import { academyEntryUrl, launchOfferVisible } from "../lib/launch-2027-offer.mjs";
 
 const APP_URL = "https://app.proyectocompas.com";
-const ACADEMY_URL = "https://aula.proyectocompas.com/";
+
 
 const solutions = [
   {
@@ -106,6 +108,7 @@ export default function HomeV4() {
           </a>
           <div className="navLinks">
             <a href="/soluciones">Soluciones</a>
+            {launchOfferVisible ? <a href="#planes">Planes</a> : null}
             <a href="#elige">Encuentra tu ruta</a>
             <a href="/casos-de-exito">Casos</a>
             <a href="/nosotros">Nosotros</a>
@@ -125,7 +128,7 @@ export default function HomeV4() {
             <h1>CRM, inteligencia artificial, academias y desarrollo digital para <em>hacer avanzar tu negocio.</em></h1>
             <p className="heroLead">Conectamos CRM y seguimiento comercial, academias digitales, desarrollo de páginas y productos digitales, y agentes de IA para ventas y atención en una ruta clara según la etapa de cada negocio.</p>
             <div className="heroActions">
-              <a className="button buttonPrimary" href="/soluciones">Explorar soluciones →</a>
+              <a className="button buttonPrimary" href={launchOfferVisible ? "#planes" : "/soluciones"}>{launchOfferVisible ? "Ver planes empresariales →" : "Explorar soluciones →"}</a>
               <a className="button buttonGhost" href="#elige">Encontrar mi ruta →</a>
             </div>
             <div className="heroProof">
@@ -173,7 +176,7 @@ export default function HomeV4() {
             <h2>CRM, academias digitales, desarrollo web e IA en un mismo ecosistema.</h2>
           </div>
           <div className="sectionAside">
-            <p>Cada división resuelve una intención diferente y puede funcionar por sí sola o conectarse con las demás cuando el proyecto crece.</p>
+            <p>Explora las capacidades del ecosistema. Los planes empresariales, la formación y los desarrollos especiales tienen alcances diferenciados.</p>
             <span className="reelHint">Desliza para explorar →</span>
           </div>
         </div>
@@ -195,6 +198,8 @@ export default function HomeV4() {
           ))}
         </div>
       </section>
+
+      {launchOfferVisible ? <LaunchPlans academyUrl={academyEntryUrl} /> : null}
 
       <Diagnostic />
       <HomeGrowth />
@@ -265,7 +270,7 @@ export default function HomeV4() {
           <div className="footerMap">
             <section><strong>Ecosistema</strong><a href="/compas-one">Compás One</a><a href="/compas-academy">Compás Academy</a><a href="/compas-creators">Compás Creators</a><a href="/compas-ia">Compás IA</a></section>
             <section><strong>Atención</strong><a href="#agente-ventas" data-compas-agent="sales">Ventas</a><a href="#agente-soporte" data-compas-agent="support">Soporte</a><a href="#agente-seguimiento" data-compas-agent="followup">Seguimiento</a></section>
-            <section><strong>Proyecto</strong><a href="/soluciones">Soluciones</a><a href="/casos-de-exito">Casos de éxito</a><a href="/nosotros">Nosotros</a><a href={ACADEMY_URL} target="_blank" rel="noreferrer">Aula Compás</a></section>
+            <section><strong>Proyecto</strong><a href="/soluciones">Soluciones</a><a href="/casos-de-exito">Casos de éxito</a><a href="/nosotros">Nosotros</a><a href={academyEntryUrl} target="_blank" rel="noreferrer">Aula Compás</a></section>
             <section><strong>Legal</strong><a href="/informacion-legal">Información legal</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/cookies">Cookies</a><a href="/ia-y-datos">IA y datos</a><a href="/derechos-de-autor">Derechos de autor</a></section>
           </div>
           <small>

@@ -1,3 +1,5 @@
+import { academyEntryUrl } from "./launch-2027-offer.mjs";
+
 export const products = {
   one: {
     slug: "compas-one",
@@ -81,8 +83,8 @@ export const products = {
     solves: ["Capacitación dispersa", "Cursos sin continuidad ni seguimiento", "Dificultad para convertir conocimiento en acciones", "Necesidad de una academia digital propia"],
     includes: ["Cursos y rutas de aprendizaje", "Recursos descargables", "Seguimiento del alumno", "Experiencias personalizadas", "Integración con el ecosistema Compás"],
     steps: ["Definimos el objetivo de aprendizaje", "Organizamos módulos y recursos", "Configuramos la experiencia académica", "Publicamos y acompañamos la adopción"],
-    directUrl: "https://aula.proyectocompas.com/",
-    directLabel: "Entrar a Compás Academy",
+    directUrl: academyEntryUrl,
+    directLabel: "Entrar a Compás Evo 360",
   },
   creators: {
     slug: "compas-creators",

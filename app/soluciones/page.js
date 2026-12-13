@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { launchOfferVisible } from "../lib/launch-2027-offer.mjs";
 
 export const metadata = {
   title: { absolute: "Soluciones digitales para empresas | Compás Evolution" },
@@ -69,7 +70,7 @@ export default function Page() {
             <p className="eyebrow"><span /> Soluciones Evolution</p>
             <h1>Soluciones para organizar, crear, capacitar y automatizar tu negocio</h1>
             <p>No empieces por una herramienta. Empieza por la necesidad que quieres resolver y conecta nuevas capacidades cuando tu proyecto las requiera.</p>
-            <div className="productActions"><a className="primary" href="#agente-ventas" data-compas-agent="sales">Encontrar mi ruta</a><a className="secondary" href="/casos-de-exito">Ver casos reales</a></div>
+            <div className="productActions">{launchOfferVisible ? <a className="primary" href="/#planes">Ver los planes empresariales</a> : <a className="primary" href="#agente-ventas" data-compas-agent="sales">Encontrar mi ruta</a>}<a className="secondary" href="/casos-de-exito">Ver casos reales</a></div>
           </div>
           <Image className="productHeroLogo" src="/brand/compas-evolution-halcon.svg" alt="Compás Evolution" width={700} height={700} priority />
         </div>
