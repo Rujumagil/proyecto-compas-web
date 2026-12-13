@@ -6,7 +6,7 @@ import { academyEntryUrl, commercialPlans, conversationTerms, education, impleme
 
 test('snapshot pins the exact upstream candidate blob', () => {
   const bytes = readFileSync(new URL('../app/lib/launch-2027-catalog-candidate.json', import.meta.url));
-  assert.equal(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'), 'c2e91cf1df075cfce458436e6911286baa4e59b8');
+  assert.equal(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex'), '06d5c9d2099e2b1080cb4b3e9269ef333b653b9b');
 });
 test('three 2027 plans present the approved monthly amounts and exact quotas', () => {
   assert.deepEqual(commercialPlans.map((p)=>[p.id,p.monthlyMxn,p.specialists,p.externalConversations,p.externalReplies,p.internalQueries,p.delegatedTasks,p.campaigns,p.users]), [

@@ -14,7 +14,13 @@
       "internalQueries": 300,
       "delegatedTasks": 50,
       "campaigns": 1,
-      "users": 2
+      "users": 2,
+      "billingCode": "essential_2027",
+      "billingType": "recurring",
+      "billingInterval": "month",
+      "billingIntervalCount": 1,
+      "crm": "basic",
+      "kpis": "basic"
     },
     {
       "code": "growth",
@@ -26,7 +32,13 @@
       "internalQueries": 1000,
       "delegatedTasks": 250,
       "campaigns": 5,
-      "users": 5
+      "users": 5,
+      "billingCode": "growth_2027",
+      "billingType": "recurring",
+      "billingInterval": "month",
+      "billingIntervalCount": 1,
+      "crm": "customized",
+      "kpis": "customized"
     },
     {
       "code": "evolution",
@@ -38,7 +50,13 @@
       "internalQueries": 3000,
       "delegatedTasks": 1000,
       "campaigns": 15,
-      "users": 15
+      "users": 15,
+      "billingCode": "evolution_2027",
+      "billingType": "recurring",
+      "billingInterval": "month",
+      "billingIntervalCount": 1,
+      "crm": "advanced",
+      "kpis": "advanced"
     }
   ],
   "andyIncluded": true,
@@ -59,8 +77,18 @@
       "standard website",
       "Facebook business page setup",
       "Instagram business profile setup",
-      "CRM and KPI configuration"
-    ]
+      "initial CRM customization",
+      "business dashboard",
+      "initial KPI configuration"
+    ],
+    "excluded": [
+      "domain",
+      "advertising budget",
+      "external services",
+      "custom development"
+    ],
+    "discountPercent": 50,
+    "setupCheckoutEnabled": false
   },
   "studentBenefit": {
     "plan": "growth",
@@ -70,7 +98,14 @@
     "commitmentMonths": 12,
     "annualTotalMxn": 22410,
     "paidStudentRequired": true,
-    "optional": true
+    "optional": true,
+    "planBillingCode": "growth_2027",
+    "regularMonthlyMxn": 2490,
+    "annualSavingsMxn": 7470,
+    "requiresServerEligibility": true,
+    "stackable": false,
+    "appliesTo": "base_plan_only",
+    "checkoutEnabled": false
   },
   "education": {
     "durationDays": 90,
@@ -86,14 +121,18 @@
         "code": "implementa",
         "priceMxn": 6490,
         "cashMxn": 5990,
-        "courses": 5
+        "courses": 5,
+        "installmentCount": 3,
+        "installmentsTotalMxn": 6490
       },
       {
         "code": "dirige",
         "priceMxn": 12490,
         "courses": 11
       }
-    ]
+    ],
+    "labsDuringTrainingOnly": true,
+    "trialStatus": "unverified"
   },
   "recargas": [
     {
@@ -132,5 +171,18 @@
       "mxn": 349
     }
   ],
-  "additionalSpecialistMonthlyMxn": 300
+  "additionalSpecialistMonthlyMxn": 300,
+  "commercialActivation": "disabled",
+  "taxBehavior": "inclusive",
+  "usagePolicy": {
+    "alertThresholdPercent": [
+      75,
+      90,
+      100
+    ],
+    "automaticOverageCharges": false,
+    "internalAgentTrafficBillableAsHumanQuery": false
+  },
+  "topupsPurchasable": false,
+  "additionalSpecialistCheckoutEnabled": false
 }
